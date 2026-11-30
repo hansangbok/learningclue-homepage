@@ -1,7 +1,7 @@
 # 러닝클루 홈페이지
 
-- 공개: GitHub Pages (저장소 hansangbok/learningclue-homepage, main) → 지금 주소 https://hansangbok.github.io/learningclue-homepage/
-- 도메인: www.learningclue.co.kr 연결 예정 (DNS는 호스트코코아, 연결 전까지 아임웹 사이트 유지)
+- 공개: GitHub Pages (저장소 hansangbok/learningclue-homepage, main) → https://www.learningclue.co.kr (11/30 연결, 옛 github.io 주소는 자동으로 넘어감)
+- 도메인: 가비아 등록 · 가비아 네임서버(ns.gabia.co.kr 등)에서 DNS 관리. 메일 MX · SPF는 다우오피스. 11/30 전 기록은 문서 폴더 04 `2026-11-30_도메인_DNS기록_백업.md`
 - 관리: Claude가 파일을 고쳐 올림. 대표님은 문구 · 사진 · 숫자만 알려 주시면 됨
 - 마케팅 활용 방안: `../[문서] 자동화시스템 개발기록/04_플랫폼화 기획/2026-11-30_홈페이지_마케팅활용방안_v1.md`
 

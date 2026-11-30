@@ -211,12 +211,12 @@ a { color: inherit; text-decoration: none; }
 .page-head .notice { margin-top: 14px; border-left: var(--bw-accent) solid var(--primary); padding: 8px 14px; background: #fff; font-size: 15px; color: var(--fg1); }
 .page-head .notice b { color: var(--fg1); }
 .tabs { display: flex; gap: 2px; margin-top: 30px; }
-.tab { font: inherit; font-weight: var(--fw-bold); font-size: 15px; min-height: var(--hit); padding: 12px 22px; border: 0; border-radius: var(--r) var(--r) 0 0; background: rgba(32,36,43,.06); color: var(--fg2); cursor: pointer; }
+.tab { font: inherit; font-weight: var(--fw-bold); font-size: var(--fs-small); min-height: var(--hit); padding: 12px 22px; border: 0; border-radius: var(--r) var(--r) 0 0; background: rgba(32,36,43,.06); color: var(--fg2); cursor: pointer; }
 .tab.on { background: var(--bg); color: var(--fg1); box-shadow: inset 0 3px 0 var(--primary); }
 .sec-tight { padding: 34px 0 72px; }
 .sec-sub.left { margin: 0 0 22px; }
 .filters { display: grid; gap: 12px; }
-.filters input { font: inherit; font-size: var(--fs-body); min-height: var(--hit); padding: 12px 14px; border: 1px solid var(--fg3); border-radius: var(--r); width: 100%; max-width: 520px; }
+.filters input { font: inherit; font-size: var(--fs-body); min-height: var(--hit); padding: 12px 14px; border: 1px solid var(--fg3); border-radius: var(--r); width: 100%; max-width: none; }
 .filters input:focus { outline: 2px solid var(--focus); border-color: var(--focus); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font: inherit; font-size: var(--fs-small); height: var(--chip-h); padding: 0 13px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--bg-card); color: var(--fg1); cursor: pointer; }
@@ -308,3 +308,134 @@ a { color: inherit; text-decoration: none; }
   .mission-in { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (max-width: 560px) { .inq { padding: 20px; } .inq-grid { grid-template-columns: 1fr; } }
+
+/* 자주 묻는 질문 */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-top: var(--sp-7); }
+.faq details { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 22px; }
+.faq summary { cursor: pointer; font-weight: var(--fw-bold); color: var(--fg1); font-size: var(--fs-h4); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; color: var(--primary-text); font-weight: var(--fw-bold); }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { margin-top: 10px; color: var(--fg2); font-size: 15px; }
+@media (max-width: 760px) { .faq { grid-template-columns: 1fr; } }
+
+/* 수행 사례: 연도 탭 */
+.ytabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--sp-7); }
+.ytabs button { font: inherit; font-weight: var(--fw-bold); font-size: var(--fs-h4); color: var(--fg2); background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--r); padding: 10px 18px; min-height: var(--hit); cursor: pointer; display: flex; align-items: baseline; gap: 8px; }
+.ytabs button small { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--fg3); }
+.ytabs button.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ytabs button.on small { color: #fff; opacity: .85; }
+.ytabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ypanel { margin: 14px 0 var(--sp-7); background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 26px; }
+.ypanel ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+.ypanel li { font-size: 15px; color: var(--fg2); padding-left: 14px; position: relative; }
+.ypanel li::before { content: ''; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+.ypanel li b { color: var(--fg1); font-weight: var(--fw-bold); margin-right: 8px; }
+.ynote { font-size: var(--fs-caption); color: var(--fg3); margin-bottom: 12px; }
+
+/* 교육생 의견 */
+.voices { margin-top: var(--sp-8); }
+.voice { margin: 0; background: var(--bg-soft); border-radius: var(--r); padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.voice blockquote { margin: 0; font-size: 16px; line-height: var(--lh-body); color: var(--fg1); font-weight: var(--fw-semibold); }
+.voice blockquote::before { content: '“'; display: block; font-size: 32px; line-height: 1; color: var(--primary); margin-bottom: 4px; }
+.voice figcaption { font-size: var(--fs-caption); color: var(--fg3); }
+.voice-note { margin-top: 12px; font-size: var(--fs-caption); color: var(--fg3); }
+
+/* 분야별 대표 강사 카드 */
+.ins-note { font-size: var(--fs-small); color: var(--fg3); margin: -4px 0 14px; }
+.ins-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.ins { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.ins-av { width: 42px; height: 42px; border-radius: 50%; background: var(--primary-weak); color: var(--primary-text); display: grid; place-items: center; font-weight: var(--fw-heavy); font-size: 18px; margin-bottom: 6px; }
+.ins-f { font-size: var(--fs-caption); font-weight: var(--fw-bold); color: var(--primary-text); letter-spacing: .02em; }
+.ins b { font-size: var(--fs-h4); color: var(--fg1); }
+.ins ul { list-style: none; margin-top: 6px; display: grid; gap: 5px; }
+.ins li { font-size: 14px; color: var(--fg2); line-height: var(--lh-snug); padding-left: 10px; position: relative; }
+.ins li::before { content: '·'; position: absolute; left: 0; color: var(--fg3); }
+.ins-more { margin: 16px 0 var(--sp-7); font-size: var(--fs-small); color: var(--fg2); }
+@media (max-width: 960px) { .ins-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .ypanel ul { grid-template-columns: 1fr; } .ypanel { padding: 18px; } }
+@media (max-width: 520px) { .ins-grid { grid-template-columns: 1fr; } .ytabs button { padding: 8px 12px; } }
+
+/* 요청15 Gemini 구역 시안 반영 (2026-11-30) — 젠스파크 실측 수정은 이 아래 블록이 우선 */
+/* ① 첫 화면: 숫자 4개를 옅은 틀로 묶고 문구와 간격 압축 */
+.hero { padding: 72px 0 36px; }
+.btns { margin: 24px 0 40px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(255,255,255,.76); border: 1px solid var(--line-strong); border-radius: var(--r); }
+.stats li { padding: 22px 24px; border-left: 1px solid var(--line); }
+.stats li:first-child { border-left: 0; padding-left: 24px; }
+.stats-note { margin: 10px 0 0; text-align: right; }
+/* ② 수행 사례: 목록 · 사례 카드를 한 덩어리로, 교육생 의견은 구분선으로 분리 */
+.ytabs { margin-top: var(--sp-6); }
+.ytabs button { padding: 9px 16px; gap: 6px; }
+.ypanel { margin: 12px 0 var(--sp-5); padding: 20px 24px; }
+.ypanel ul { gap: 8px 24px; }
+.ypanel li { font-size: 14.5px; padding-left: 12px; line-height: 1.5; }
+.ypanel li::before { top: .62em; width: 5px; height: 5px; }
+.ypanel li b { margin-right: 6px; }
+.case { display: flex; flex-direction: column; padding: 22px; }
+.case dl { margin-top: auto; }
+.voices { margin-top: var(--sp-8); padding-top: var(--sp-7); border-top: 1px solid var(--line-strong); }
+.voices .sub-title { margin: 0 0 16px; padding-top: 0; border-top: 0; }
+.voice { border: 1px solid var(--line); border-left: var(--bw-accent) solid var(--primary); padding: 18px 20px; gap: 12px; }
+.voice blockquote { font-size: 15px; }
+.voice blockquote::before { display: none; }
+.voice-note { margin-top: 10px; }
+/* ③ 강사진: 성씨 원 옆에 분야 · 이름, 지원 · 추천 띠를 2열로 */
+.ins { padding: 18px; display: grid; grid-template-columns: 38px 1fr; column-gap: 12px; row-gap: 2px; align-content: start; }
+.ins-av { grid-row: 1 / 3; width: 38px; height: 38px; font-size: 16px; margin-bottom: 0; align-self: center; }
+.ins-f, .ins b { line-height: 1.3; }
+.ins ul { grid-column: 1 / -1; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ins li { font-size: 13.5px; }
+.ins-more { margin: 16px 0 var(--sp-6); }
+.ins-cta-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: stretch; }
+.ins-cta-grid .join, .ins-cta-grid .refer { margin-top: 0; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 26px 28px; }
+.ins-cta-grid .join .btn, .ins-cta-grid .refer .btn { margin-left: 0; }
+/* ④ 자주 묻는 질문: 펼쳐도 옆 칸 높이 그대로, 펼친 항목 테두리 강조 */
+.faq { gap: 12px 16px; align-items: start; margin-top: var(--sp-6); }
+.faq details { padding: 16px 20px; }
+.faq details[open] { border-color: var(--primary); }
+.faq summary { line-height: var(--lh-snug); }
+.faq summary::after { font-size: 18px; flex: none; }
+.faq details p { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); line-height: var(--lh-body); }
+@media (max-width: 960px) { .ins-cta-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .ypanel ul { grid-template-columns: 1fr; gap: 8px; } .ypanel { padding: 16px; } .faq details { padding: 14px 16px; } }
+@media (max-width: 680px) {
+  .hero { padding: 48px 0 28px; }
+  .btns { flex-direction: column; margin: 20px 0 28px; }
+  .btns .btn { width: 100%; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats li { padding: 16px 14px; border-left: 0; border-top: 1px solid var(--line); }
+  .stats li:first-child { padding-left: 14px; }
+  .stats li:nth-child(-n+2) { border-top: 0; }
+  .stats li:nth-child(even) { border-left: 1px solid var(--line); }
+  .stats-note { text-align: left; }
+  .ins-cta-grid .join, .ins-cta-grid .refer { padding: 20px; }
+  .ins-cta-grid .join .btn, .ins-cta-grid .refer .btn { width: 100%; }
+}
+
+/* 요청15 검수 반영 (젠스파크 실측 · 2026-11-30) */
+#faq.sec-gray { background: var(--bg); }                 /* 강사진(크림) 다음 크림 띠가 붙지 않게 */
+.faq summary { min-height: 44px; align-items: center; }  /* 펼치기 누르는 면 44px */
+.ins-grid { grid-auto-rows: 1fr; }                       /* 한 줄 카드 높이 맞춤 */
+.ins { height: 100%; }
+.ins b { font-size: var(--fs-h3); }                      /* 카드 제목 단계 통일 */
+@media (max-width: 680px) { .nav a { min-height: 44px; display: flex; align-items: center; } }
+@media (max-width: 520px) {
+  .ytabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .ytabs button { flex: none; white-space: nowrap; }
+  .ins-grid { grid-template-columns: 1fr 1fr; gap: 10px; grid-auto-rows: auto; }
+  .ins { padding: 14px; }
+  .ins b { font-size: var(--fs-h4); }
+  .ins li { font-size: 13px; }
+  .ins-av { width: 34px; height: 34px; font-size: 15px; }
+}
+.faq details:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* 홀수 개일 때 마지막 질문은 한 줄 가득 (빈 칸 방지) */
+
+/* 휴대폰 아래 고정 버튼 (ChatGPT 28 · 대표님 결정 11/30) */
+.mbar { display: none; }
+@media (max-width: 680px) {
+  .mbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,250,247,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); transition: transform var(--dur) var(--ease); }
+  .mbar .btn { width: 100%; min-height: 44px; justify-content: center; }
+  .mbar.hide { transform: translateY(110%); }
+  body { padding-bottom: 68px; }
+}

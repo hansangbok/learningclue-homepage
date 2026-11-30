@@ -1,4 +1,13 @@
 // 교육 과목 찾기 — data/courses.json 을 읽어 목록 · 학습 가이드를 그림
+// 들어온 경로 기억 (문의 폼에서 함께 보냄 — index.html 과 같은 규칙)
+(function () {
+  const q = new URLSearchParams(location.search);
+  let src = q.get('from') || q.get('utm_source') || '';
+  if (q.get('utm_campaign')) src += (src ? '/' : '') + q.get('utm_campaign');
+  if (!src && document.referrer) { try { const h = new URL(document.referrer).hostname; if (h && h !== location.hostname) src = h; } catch (e) {} }
+  try { if (src && !sessionStorage.getItem('lc_src')) sessionStorage.setItem('lc_src', src.slice(0, 80)); } catch (e) {}
+})();
+
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

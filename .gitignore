@@ -1,0 +1,8 @@
+# 공개 저장소(GitHub Pages)에 올리지 않는 작업 파일
+# 라이프케어 모집 페이지는 lifecare/index.html 만 공개 대상 (신청 폼 주소 · 마감일 정해진 뒤)
+lifecare/promo/
+lifecare/행정/
+*.md
+!README.md
+Thumbs.db
+desktop.ini

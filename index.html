@@ -406,9 +406,9 @@ function lcSource() {
 // 회사소개서 PDF가 올라와 있을 때만 버튼 보이기
 fetch('assets/learningclue_company_profile.pdf', { method: 'HEAD' }).then(function (r) { if (r.ok) document.getElementById('profileDl').hidden = false; }).catch(function () {});
 
-// 교육 문의 폼 → 교육운영 웹앱(doPost). 접수 확인 메일은 바로, 답변은 담당자가 확인 후
+// 교육 문의 폼 → 러닝클루 플랫폼 강의 요청 "문의 접수"(D-24, 12/18). 접수 확인 메일은 바로, 답변은 담당자가 확인 후
 (function () {
-  var URL = 'https://script.google.com/macros/s/AKfycbxMh9xtHYCWH10BxtiFrXzrF7ltcWCvq2cHQ7wjaa5b4nS3uJsZ8PdSzIglSZZ71ePS/exec';
+  var URL = location.hostname === 'localhost' ? 'http://localhost:3101/api/inquiry' : 'https://platform.learningclue.co.kr/api/inquiry';
   var f = document.getElementById('inq'), btn = document.getElementById('inqBtn'), msg = document.getElementById('inqMsg');
   var t0 = Date.now();
   function say(text, bad) { msg.textContent = text; msg.className = 'inq-msg' + (bad ? ' bad' : ' ok'); }

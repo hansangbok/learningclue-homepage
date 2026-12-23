@@ -352,6 +352,18 @@
   </div>
 </footer>
 
+<!-- 성탄절·새해 인사 창: 2026-12-23 ~ 2027-01-10에만 저절로 뜨고, 한 번 닫으면 다시 안 뜸. 성탄절 문구는 12-25까지만. 미리 보기는 주소 끝에 ?newyear=1 -->
+<dialog class="ny" id="ny" aria-label="러닝클루 새해 인사">
+  <img id="nyImg" alt="함께 배운 한 해, 참 고맙습니다. 새해 복 많이 받으세요. 러닝클루 새해 인사 카드" width="1080" height="1080">
+  <div class="ny-body">
+    <p>2026년, 러닝클루와 함께 배움의 시간을 만들어 주셔서 감사합니다. <span id="nyXmas" hidden>즐거운 성탄절 보내시고, </span>새해 복 많이 받으세요.</p>
+    <div class="ny-btns">
+      <button type="button" class="btn btn-line" id="nyClose">닫기</button>
+      <a href="#contact" class="btn btn-main" id="nyGo">2027 교육 문의하기</a>
+    </div>
+  </div>
+</dialog>
+
 <!-- 휴대폰 아래 고정 버튼 (680px 이하에서만, 문의 구역이 보이면 숨김) -->
 <nav class="mbar" id="mbar" aria-label="빠른 연결">
   <a href="#contact" class="btn btn-main">교육 문의</a>
@@ -376,6 +388,24 @@
     bar.classList.toggle('hide', Object.keys(seen).some(function (k) { return seen[k]; }));
   }, { threshold: 0 });
   [document.querySelector('.hero .btns'), document.getElementById('contact')].forEach(function (el) { if (el) io.observe(el); });
+})();
+
+// 새해 인사 창: 한국 시간 2026-12-23 0시 ~ 2027-01-10 밤 12시
+(function () {
+  var d = document.getElementById('ny'), now = Date.now();
+  var preview = new URLSearchParams(location.search).get('newyear') === '1';
+  var on = now >= Date.parse('2026-12-23T00:00:00+09:00') && now < Date.parse('2027-01-11T00:00:00+09:00');
+  var seen = false;
+  try { seen = localStorage.getItem('lc_ny2027') === '1'; } catch (e) {}
+  if (!d || !d.showModal || !(preview || (on && !seen && !location.hash))) return;
+  if (now < Date.parse('2026-12-26T00:00:00+09:00')) document.getElementById('nyXmas').hidden = false;
+  var img = document.getElementById('nyImg');
+  img.onload = function () { if (!d.open) d.showModal(); };
+  img.src = 'assets/newyear-2027.jpg';
+  d.addEventListener('close', function () { if (!preview) try { localStorage.setItem('lc_ny2027', '1'); } catch (e) {} });
+  document.getElementById('nyClose').addEventListener('click', function () { d.close(); });
+  document.getElementById('nyGo').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
 })();
 
 // 수행 사례: 연도 탭

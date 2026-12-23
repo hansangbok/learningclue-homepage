@@ -439,3 +439,15 @@ a { color: inherit; text-decoration: none; }
   .mbar.hide { transform: translateY(110%); }
   body { padding-bottom: 68px; }
 }
+
+/* 새해 인사 창 (2027) */
+.ny { width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 16px; overflow: auto; background: var(--bg-card); color: var(--fg1); }
+.ny:not([open]) { display: none; } /* dialog를 모르는 옛 브라우저에서도 숨김 */
+.ny::backdrop { background: rgba(32, 36, 43, .55); }
+.ny img { display: block; width: 100%; height: auto; }
+.ny-body { padding: 18px 20px 20px; }
+.ny-body p { margin: 0 0 16px; font-size: 15px; line-height: 1.65; word-break: keep-all; }
+.ny-btns { display: flex; gap: 8px; }
+.ny-btns .btn { flex: 1; padding: 12px 8px; font-size: 15px; text-align: center; white-space: nowrap; }
+.ny-btns .btn-main { flex: 1.7; }
+.ny-btns .btn-line { background: transparent; }
